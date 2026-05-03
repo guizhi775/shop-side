@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>商品列表</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🛒 商品列表</h1>
+
+<div id="list"></div>
+
+<script>
+let items = JSON.parse(localStorage.getItem("items")) || [];
+
+function renderItems() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  items.forEach(item => {
+    if (item.status === "已下架") return;
+
+    const div = document.createElement("div");
+    div.className = "item";
+
+    div.innerHTML = `
+      <img src="${item.image}">
+      <strong>${item.name}</strong><br>
+      💰 ${item.price} 元<br><br>
+
+      <button onclick="buyItem('${item.name}')">购买</button>
+    `;
+
+    list.appendChild(div);
+  });
+}
+
+function buyItem(name) {
+  alert("你已购买：" + name);
+}
+
+renderItems();
+</script>
+
+</body>
+</html>
